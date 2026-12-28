@@ -48,8 +48,9 @@ STRESS_RTLD_COLLISION="${STRESS_RTLD_COLLISION:-1}"
 STRESS_OPENSSL_TLS="${STRESS_OPENSSL_TLS:-1}"
 
 ZLIB_VER="${ZLIB_VER:-1.3.2}"
-ZLIB_URL="${ZLIB_URL:-https://zlib.net/zlib-${ZLIB_VER}.tar.gz}"
-ZLIB_SIG_URL="${ZLIB_SIG_URL:-${ZLIB_URL}.asc}"
+# Archived releases retain tarballs on zlib.net, but signatures on GitHub.
+ZLIB_URL="${ZLIB_URL:-https://zlib.net/fossils/zlib-${ZLIB_VER}.tar.gz}"
+ZLIB_SIG_URL="${ZLIB_SIG_URL:-https://github.com/madler/zlib/releases/download/v${ZLIB_VER}/zlib-${ZLIB_VER}.tar.gz.asc}"
 ZLIB_SHA256="${ZLIB_SHA256:-bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16}"
 
 OPENSSL_VER="${OPENSSL_VER:-3.5.7}"
