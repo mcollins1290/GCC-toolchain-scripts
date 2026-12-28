@@ -483,8 +483,13 @@ extract_tarball() {
   mkdirp "$(dirname "$dest")"
 
   local tmp
-  tmp="$(mktemp -d)"
-  tar --no-same-owner -xf "$tarball" -C "$tmp"
+  # Extract next to dest, not in /tmp: /tmp may be a RAM-backed tmpfs, and the
+  # unpacked GCC tree (>1 GiB) can exhaust memory and get xz OOM-killed.
+  tmp="$(mktemp -d "$(dirname "$dest")/.extract.XXXXXX")"
+  if ! tar --no-same-owner -xf "$tarball" -C "$tmp"; then
+    rm -rf "$tmp"
+    die "extract failed: $tarball"
+  fi
   local top
   top="$(find "$tmp" -mindepth 1 -maxdepth 1 -type d | head -n1 || true)"
   [[ -n "$top" ]] || die "extract failed: no top-level dir in $tarball"
